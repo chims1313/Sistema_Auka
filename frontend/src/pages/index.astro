@@ -1,0 +1,118 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+---
+
+<Layout title="Catálogo">
+    <section class="hero-section">
+        <h1>Bienestar Natural para tu Cuerpo y Mente</h1>
+        <p class="subtitle">Descubre el poder de la aromaterapia y nuestros masajes terapéuticos para reconectar contigo mismo.</p>
+        
+
+    </section>
+
+    <section class="nuestra-esencia">
+        <div class="container">
+            <div class="esencia-grid">
+                <div class="esencia-item">
+                    <div class="icon">🌿</div>
+                    <h3>100% Orgánico</h3>
+                    <p>Ingredientes puros seleccionados cuidadosamente de la naturaleza, sin químicos agresivos.</p>
+                </div>
+                <div class="esencia-item">
+                    <div class="icon">🐰</div>
+                    <h3>Cruelty Free</h3>
+                    <p>Amamos a los animales. Ninguno de nuestros productos es testeado en ellos.</p>
+                </div>
+                <div class="esencia-item">
+                    <div class="icon">🤲</div>
+                    <h3>Hecho a Mano</h3>
+                    <p>Productos artesanales creados localmente con intención, dedicación y energía positiva.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+</Layout>
+
+<style>
+    /* HERO SECTION */
+    .hero-section {
+        text-align: center;
+        padding: 5rem 0 4rem 0;
+        background: linear-gradient(to bottom, #F5F5DC 0%, #ffffff 100%);
+    }
+
+    h1 {
+        font-family: 'Playfair Display', serif;
+        font-size: 3.5rem;
+        margin-bottom: 1.5rem;
+        color: #3E3227;
+        line-height: 1.1;
+    }
+
+    .subtitle {
+        font-size: 1.2rem;
+        color: #666;
+        max-width: 700px;
+        margin: 0 auto 3rem auto;
+        line-height: 1.6;
+    }
+
+
+    /* NUESTRA ESENCIA */
+    .nuestra-esencia {
+        padding: 5rem 0;
+        background-color: #FFFFFF;
+        text-align: center;
+    }
+
+    .esencia-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 3rem;
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 1rem;
+    }
+
+    .esencia-item {
+        padding: 2.5rem;
+        border-radius: 24px;
+        background-color: #FAFAF5; /* Crema muy suave */
+        transition: all 0.3s ease;
+        border: 1px solid rgba(0,0,0,0.02);
+    }
+
+    .esencia-item:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0,0,0,0.06);
+        background-color: #fff;
+        border-color: rgba(0,0,0,0.05);
+    }
+
+    .icon {
+        font-size: 3rem;
+        margin-bottom: 1.5rem;
+        display: inline-block;
+        background: #f0f4e8;
+        width: 80px;
+        height: 80px;
+        line-height: 80px;
+        border-radius: 50%;
+    }
+
+    .esencia-item h3 {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.4rem;
+        color: #3E3227;
+        margin-bottom: 1rem;
+    }
+
+    .esencia-item p {
+        font-size: 1rem;
+        color: #666;
+        line-height: 1.7;
+    }
+</style>

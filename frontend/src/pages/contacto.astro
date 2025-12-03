@@ -1,0 +1,124 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+// 1. Fetch a la API de Contactos (Collection Type)
+let info = null;
+try {
+  // OJO: Strapi suele poner los endpoints de colecciones en PLURAL
+  // Si le pusiste "Contact", la API suele ser "/api/contacts"
+  const response = await fetch('http://localhost:1337/api/contacts'); 
+  const json = await response.json();
+  
+  // Como es colección, 'data' es una lista array []. Tomamos el primero [0].
+  if (json.data && json.data.length > 0) {
+      info = json.data[0];
+  }
+} catch (error) {
+  console.log("Error cargando contacto:", error);
+}
+
+// 2. Definir valores por defecto
+const address = info?.address || "Ubicación por confirmar";
+const phone = info?.phone || "No disponible";
+const email = info?.email || "contacto@aukaterapia.cl";
+const hours = info?.hours || "Horario por definir";
+---
+
+<Layout title="Ubicación y Contacto">
+    <div class="contact-container">
+        
+        <header class="contact-header">
+            <h1>Visita Nuestro Santuario</h1>
+            <p>Encuéntranos en persona para una experiencia de bienestar única.</p>
+        </header>
+
+        <div class="map-wrapper">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3329.814324888782!2d-70.6482!3d-33.4372!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzPCsDI2JzEzLjkiUyA3MMKwMzgnNTMuNSJX!5e0!3m2!1ses!2scl!4v1620000000000!5m2!1ses!2scl" 
+                width="100%" 
+                height="450" 
+                style="border:0;" 
+                allowfullscreen="" 
+                loading="lazy">
+            </iframe>
+        </div>
+
+        <div class="info-grid">
+            
+            <div class="info-card">
+                <div class="icon">📍</div>
+                <h3>Dirección</h3>
+                <p>{address}</p>
+            </div>
+
+            <div class="info-card">
+                <div class="icon">📞</div>
+                <h3>Teléfono</h3>
+                <p>{phone}</p>
+            </div>
+
+            <div class="info-card">
+                <div class="icon">🕒</div>
+                <h3>Horario de Atención</h3>
+                <p style="white-space: pre-line;">{hours}</p>
+            </div>
+
+            <div class="info-card">
+                <div class="icon">✉️</div>
+                <h3>Correo Electrónico</h3>
+                <p>{email}</p>
+            </div>
+
+        </div>
+    </div>
+</Layout>
+
+<style>
+    /* ... (Mismos estilos que tenías antes, no hace falta cambiarlos) ... */
+    .contact-container {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 3rem 1rem;
+    }
+
+    .contact-header { margin-bottom: 2rem; text-align: center; }
+    h1 { font-family: 'Playfair Display', serif; font-size: 2.5rem; color: #3E3227; margin-bottom: 0.5rem; }
+
+    .map-wrapper {
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        margin-bottom: 3rem;
+        background: #e0e0e0;
+    }
+
+    .info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 2rem;
+    }
+
+    .info-card {
+        background: rgba(255,255,255,0.8);
+        padding: 2rem;
+        border-radius: 12px;
+        border: 1px solid rgba(0,0,0,0.05);
+        text-align: center;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+    }
+
+    .icon { 
+        font-size: 1.5rem; 
+        margin: 0 auto 1rem auto; 
+        background: #E8ECD6; 
+        width: 50px; 
+        height: 50px; 
+        display:flex; 
+        align-items:center; 
+        justify-content:center; 
+        border-radius: 50%; 
+    }
+
+    .info-card h3 { font-family: 'DM Sans', sans-serif; font-size: 1.1rem; margin-bottom: 0.5rem; color: #3E3227; }
+    .info-card p { font-size: 0.95rem; color: #666; line-height: 1.6; word-break: break-word; }
+</style>

@@ -1,0 +1,212 @@
+---
+// @ts-nocheck
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Resumen de Cotización">
+    <div class="cart-container">
+        
+        <header class="cart-header">
+            <h1>Revisa tu Solicitud</h1>
+            <p>Confirma los ítems seleccionados y envíanos un mensaje para finalizar.</p>
+        </header>
+
+        <div class="cart-grid">
+            <div class="items-column">
+                <h2>Tus Ítems Seleccionados</h2>
+                <div id="cart-items-wrapper" class="items-list">
+                    <p class="empty-msg">Tu lista de cotización está vacía.</p>
+                </div>
+            </div>
+
+            <div class="form-column">
+                <h2>Envíanos un mensaje</h2>
+                
+                <div class="form-group">
+                    <label>Nombre</label>
+                    <input type="text" id="client-name" placeholder="Tu nombre completo" />
+                </div>
+                
+
+
+                <div class="form-group">
+                    <label>Mensaje Adicional</label>
+                    <textarea id="client-msg" placeholder="¿Alguna pregunta o detalle extra?"></textarea>
+                </div>
+
+                <button id="btn-send-inquiry" class="btn-submit">
+                    Enviar Solicitud por WhatsApp 🌿
+                </button>
+                <p class="disclaimer">Te contactaremos a la brevedad para confirmar detalles.</p>
+            </div>
+        </div>
+    </div>
+</Layout>
+
+<script>
+    // LÓGICA DEL CARRITO (LOCALSTORAGE)
+    const wrapper = document.getElementById('cart-items-wrapper');
+    const btnSend = document.getElementById('btn-send-inquiry');
+
+    // 1. Cargar carrito
+    /** @type {any[]} */
+    let cart = JSON.parse(localStorage.getItem('auka_cart') || '[]');
+
+    function renderCart() {
+        if (!wrapper) return;
+        wrapper.innerHTML = '';
+
+        if (cart.length === 0) {
+            wrapper.innerHTML = '<p class="empty-msg">No has agregado productos.</p>';
+            return;
+        }
+
+        cart.forEach((item, index) => {
+            const div = document.createElement('div');
+            div.className = 'cart-item';
+            div.innerHTML = `
+                <div class="item-img">
+                   <img src="${item.image}" alt="${item.title}" /> 
+                </div>
+                <div class="item-info">
+                    <h3>${item.title}</h3>
+                    <p class="item-price">$${item.price} x ${item.qty}</p>
+                </div>
+                <button class="btn-delete" data-index="${index}">🗑️</button>
+            `;
+            wrapper.appendChild(div);
+        });
+
+        // Activar botones de eliminar
+        document.querySelectorAll('.btn-delete').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const idx = btn.getAttribute('data-index');
+                if (idx != null) {
+                    cart.splice(parseInt(idx), 1);
+                    localStorage.setItem('auka_cart', JSON.stringify(cart));
+                    renderCart();
+                }
+            });
+        });
+    }
+
+    renderCart();
+
+    // 2. Enviar WhatsApp Masivo
+    if (btnSend) {
+        btnSend.addEventListener('click', () => {
+            if (cart.length === 0) return alert("Agrega productos primero.");
+            
+            const nameEl = document.getElementById('client-name');
+            const msgEl = document.getElementById('client-msg');
+            const name = nameEl && nameEl instanceof HTMLInputElement ? nameEl.value : 'Cliente';
+            const msg = msgEl && msgEl instanceof HTMLTextAreaElement ? msgEl.value : ''; 
+            
+            // Construir mensaje largo
+            let text = `Hola Auka Terapia, soy *${name}*. Quiero cotizar:\n\n`;
+            let total = 0;
+            
+            cart.forEach(item => {
+                const subtotal = item.price * item.qty;
+                total += subtotal;
+                text += `• ${item.title} (x${item.qty}) - $${subtotal}\n`;
+            });
+
+            text += `\n*Total Estimado: $${total}*\n`;
+            text += `Nota: ${msg}`;
+
+            const phone = "56912345678"; // CAMBIAR POR TU NUMERO
+            window.open(`https://wa.me/${phone}?text=${encodeURIComponent(text)}`, '_blank');
+        });
+    }
+</script>
+
+<style>
+    /* Estilos copiados de tu imagen 'image_042055.png' */
+    .cart-container {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 2rem 1rem 4rem;
+    }
+
+    .cart-header {
+        text-align: center;
+        margin-bottom: 3rem;
+    }
+    
+    .cart-header h1 { font-family: 'Playfair Display', serif; font-size: 2.5rem; margin-bottom: 0.5rem; color: #3E3227; }
+
+    .cart-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+
+    @media(min-width: 768px) {
+        .cart-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* LISTA DE ITEMS */
+    .items-list {
+        background: white;
+        border: 1px solid #eee;
+        border-radius: 12px;
+        padding: 1rem;
+    }
+
+    .cart-item {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1rem 0;
+        border-bottom: 1px solid #f5f5f5;
+    }
+    
+    .cart-item:last-child { border-bottom: none; }
+
+    .item-img {
+        width: 60px;
+        height: 60px;
+        background: #f0f0f0;
+        border-radius: 8px;
+        overflow: hidden;
+    }
+    .item-img img { width: 100%; height: 100%; object-fit: cover; }
+
+    .item-info h3 { font-size: 1rem; margin: 0; color: #333; }
+    .item-price { font-size: 0.9rem; color: #666; margin: 0; }
+
+    .btn-delete {
+        margin-left: auto;
+        background: none; border: none; cursor: pointer; opacity: 0.5;
+    }
+    .btn-delete:hover { opacity: 1; }
+
+    /* FORMULARIO */
+    .form-group { margin-bottom: 1.2rem; }
+    .form-group label { display: block; font-weight: bold; margin-bottom: 0.5rem; font-size: 0.9rem; }
+    
+    input, textarea {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        font-family: inherit;
+        background-color: #fdfdfd;
+    }
+
+    .btn-submit {
+        width: 100%;
+        background-color: #6B8E6B; /* Verde grisaceo de la imagen */
+        color: white;
+        border: none;
+        padding: 15px;
+        border-radius: 8px;
+        font-weight: bold;
+        cursor: pointer;
+        margin-top: 1rem;
+    }
+    .btn-submit:hover { background-color: #5a7a5a; }
+
+    .disclaimer { font-size: 0.8rem; text-align: center; color: #888; margin-top: 1rem; }
+</style>

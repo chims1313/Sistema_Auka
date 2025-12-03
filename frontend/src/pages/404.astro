@@ -1,0 +1,30 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Página no encontrada">
+    <div class="error-container">
+        <h1>404</h1>
+        <h2>¡Ups! Te perdiste en el bosque 🌲</h2>
+        <p>El producto o página que buscas no existe o ha sido movido.</p>
+        <a href="/" class="btn-home">Volver al inicio</a>
+    </div>
+</Layout>
+
+<style>
+    .error-container {
+        text-align: center;
+        padding: 5rem 1rem;
+    }
+    h1 { font-size: 6rem; color: #4A5D23; margin: 0; line-height: 1; opacity: 0.5; }
+    h2 { font-family: 'Playfair Display', serif; margin-top: 1rem; }
+    .btn-home {
+        display: inline-block;
+        margin-top: 2rem;
+        background-color: #4A5D23;
+        color: white;
+        padding: 10px 25px;
+        text-decoration: none;
+        border-radius: 20px;
+    }
+</style>

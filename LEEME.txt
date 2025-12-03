@@ -1,0 +1,19 @@
+============================================================
+PROYECTO INTEGRADO - AUKA TERAPIA (SISTEMA LOCAL)
+Integrantes: Benjamin Villaseca, Joaquín Mella, Martin Mora
+============================================================
+
+INSTRUCCIONES DE ACCESO RÁPIDO:
+
+1. Ejecutar "01_INSTALAR_DEPENDENCIAS.bat" (Solo la primera vez).
+2. Ejecutar "02_INICIAR_SISTEMA.bat" para abrir el sitio.
+
+CREDENCIALES DE ADMINISTRADOR (STRAPI):
+---------------------------------------
+URL:      http://localhost:1337/
+Usuario:  aukaterapianaturalesfake@gmail.com
+Clave:    Superadmin123*
+
+NOTAS:
+- El Frontend (Sitio Web) carga en: http://localhost:4321
+- Asegúrese de no cerrar las ventanas de consola mientras usa el sistema.

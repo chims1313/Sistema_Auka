@@ -1,0 +1,92 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ProductCard from '../components/ProductCard.astro';
+
+// @ts-nocheck
+// FETCH A STRAPI
+/** @type {any[]} */
+let data = [];
+try {
+  const response = await fetch('http://localhost:1337/api/products?populate=*');
+  const json = await response.json();
+  if (json.data) data = json.data;
+} catch (error) {
+  console.log(error);
+}
+---
+
+<Layout title="Tienda">
+    <section class="catalog-section">
+        <div class="catalog-header">
+            <h1>Nuestra Tienda</h1>
+            <p>Explora nuestra selección completa de productos naturales.</p>
+        </div>
+
+        <div class="grid-productos">
+        {
+                data && data.length > 0 ? (
+                data.map((product: any) => (
+                    <ProductCard 
+                        id={product.documentId} 
+                        title={product.title}
+                        price={product.price}
+                        image={product.image}
+                    />
+                ))
+            ) : (
+                <div class="empty-state">
+                    <p>Conectando con la naturaleza... estamos preparando tus productos.</p>
+                </div>
+            )
+        }
+        </div>
+    </section>
+</Layout>
+
+<style>
+    /* CATALOG SECTION */
+    .catalog-section {
+        padding: 5rem 0;
+        background-color: #F5F5DC;
+        min-height: 80vh;
+    }
+
+    .catalog-header {
+        text-align: center;
+        margin-bottom: 4rem;
+        padding: 0 1rem;
+    }
+
+    .catalog-header h1 {
+        font-family: 'Playfair Display', serif;
+        font-size: 3rem;
+        color: #3E3227;
+        margin-bottom: 1rem;
+    }
+
+    .catalog-header p {
+        color: #555;
+        font-size: 1.2rem;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    /* GRILLA */
+    .grid-productos {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 2.5rem;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 1.5rem;
+    }
+    
+    .empty-state {
+        grid-column: 1 / -1;
+        text-align: center;
+        padding: 5rem;
+        opacity: 0.7;
+        font-style: italic;
+        font-size: 1.1rem;
+    }
+</style>

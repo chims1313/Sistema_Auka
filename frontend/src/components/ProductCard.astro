@@ -1,0 +1,98 @@
+---
+const { title, price, image, id } = Astro.props;
+
+// Lógica de imagen Strapi v5
+let imageUrl = 'https://via.placeholder.com/400x400?text=No+Image';
+if (image) {
+    if (image.url) imageUrl = `http://localhost:1337${image.url}`;
+    else if (image[0]?.url) imageUrl = `http://localhost:1337${image[0].url}`;
+}
+---
+
+<article class="card">
+    <a href={`/producto/${id}`} class="card-link">
+        <div class="image-wrapper">
+            <img src={imageUrl} alt={title} />
+            <div class="tag">✨ Destacado</div>
+        </div>
+        
+        <div class="card-content">
+            <h3>{title}</h3>
+            <p class="price">${price}</p>
+        </div>
+    </a>
+</article>
+
+<style>
+    .card {
+        background-color: white; /* Tarjeta blanca */
+        border-radius: 16px;     /* Bordes redondeados suaves */
+        overflow: hidden;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        text-align: left;
+        /* Sutil sombra para separarla del fondo crema */
+        box-shadow: 0 4px 20px rgba(0,0,0,0.02); 
+    }
+
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    }
+
+    .card-link {
+        text-decoration: none;
+        color: inherit;
+        display: block;
+        height: 100%;
+    }
+
+    .image-wrapper {
+        position: relative;
+        width: 100%;
+        padding-top: 110%; /* Relación de aspecto vertical (Portrait) */
+        background-color: #f4f4f4;
+        overflow: hidden;
+    }
+
+    .image-wrapper img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .tag {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        background-color: white;
+        padding: 4px 12px;
+        border-radius: 12px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: #555;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .card-content {
+        padding: 1.2rem;
+    }
+
+    h3 {
+        font-family: 'DM Sans', sans-serif; /* Título sans-serif negrita */
+        font-size: 1.1rem;
+        font-weight: 700;
+        margin: 0 0 0.5rem 0;
+        color: #3E3227;
+        line-height: 1.4;
+    }
+
+    .price {
+        font-size: 1rem;
+        color: #666; /* Gris suave */
+        margin: 0;
+        font-weight: 400;
+    }
+</style>
